@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYSTEM 서비스 - 세계관 창조와 관리의 혁신</title>
+    <style>
+        @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+        :root {
+            --samsung-blue: #043ca3;
+            --light-blue: #e8f0fe;
+            --text-dark: #222222;
+            --text-gray: #666666;
+            --bg-gray: #f5f7f9;
+            --border-color: #dddddd;
+            --danger: #dc3545;
+        }
+
+        body {
+            font-family: 'Pretendard', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--text-dark);
+            background-color: #ffffff;
+            line-height: 1.6;
+            word-break: keep-all; 
+            overflow-wrap: break-word;
+            /* 전역 드래그 방지 */
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        /* Top Utility Bar */
+        .top-bar {
+            background-color: #f8f8f8;
+            border-bottom: 1px solid var(--border-color);
+            padding: 8px 40px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--text-gray);
+            gap: 20px;
+        }
+        .top-bar span { cursor: pointer; transition: color 0.2s; }
+        .top-bar span:hover { color: var(--samsung-blue); font-weight: bold; }
+        
+        /* Language Select 박스 */
+        .lang-select {
+            background: transparent; border: none; color: inherit; font-family: inherit;
+            font-size: inherit; cursor: pointer; outline: none; padding-left: 5px;
+        }
+        .lang-select:hover { color: var(--samsung-blue); font-weight: bold; }
+        #google_translate_element { display: none; }
+
+        /* Header & Navigation */
+        header {
+            padding: 0 40px; display: flex; align-items: center; justify-content: space-between;
+            height: 80px; border-bottom: 1px solid var(--border-color); position: sticky;
+            top: 0; background: #fff; z-index: 1000;
+        }
+        .logo { font-size: 1.8rem; font-weight: 900; color: var(--samsung-blue); letter-spacing: -1px; cursor: pointer; }
+        .gnb { display: flex; gap: 30px; }
+        .gnb button {
+            background: none; border: none; font-size: 1.05rem; font-weight: 600;
+            color: var(--text-dark); cursor: pointer; padding: 28px 0;
+            position: relative; transition: all 0.2s;
+        }
+        .gnb button:hover, .gnb button.active { color: var(--samsung-blue); }
+        .gnb button.active::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 3px; background-color: var(--samsung-blue); }
+
+        /* Hero Banner */
+        .hero {
+            background: linear-gradient(135deg, #043ca3 0%, #0a58ca 100%);
+            color: #fff; padding: 80px 40px; text-align: center; position: relative;
+        }
+        .hero h2 { font-size: 2.5rem; margin: 0 0 15px 0; font-weight: 700; word-break: keep-all; }
+        .hero p { font-size: 1.2rem; margin: 0; opacity: 0.9; font-weight: 300; word-break: keep-all; }
+
+        /* Quick Links */
+        .quick-links {
+            display: flex; justify-content: center; gap: 20px; padding: 40px 20px;
+            background-color: var(--bg-gray); border-bottom: 1px solid var(--border-color); flex-wrap: wrap;
+        }
+        .quick-item { text-align: center; cursor: pointer; width: 100px; }
+        .quick-icon {
+            width: 70px; height: 70px; background-color: #fff; border-radius: 50%; display: inline-flex;
+            align-items: center; justify-content: center; font-size: 1.5rem; color: var(--samsung-blue);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05); margin: 0 auto 10px auto; border: 1px solid var(--border-color); transition: transform 0.2s;
+        }
+        .quick-item:hover .quick-icon { transform: translateY(-5px); border-color: var(--samsung-blue); }
+        .quick-text { font-weight: 600; font-size: 0.9rem; }
+
+        /* Main Content Area */
+        .container { max-width: 1200px; margin: 50px auto; padding: 0 20px; min-height: 500px; }
+        .section { display: none; animation: fadeIn 0.4s ease; }
+        .section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .section-title { font-size: 2rem; font-weight: 700; margin-bottom: 40px; text-align: center; color: var(--text-dark); word-break: keep-all; }
+
+        /* Video Area */
+        .video-wrapper {
+            max-width: 600px; margin: 0 auto 60px auto; background: #000; border-radius: 12px;
+            overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); position: relative; padding-bottom: 33.75%; cursor: pointer;
+        }
+        .video-wrapper img.thumb { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: auto; }
+        .video-wrapper .play-btn {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 70px; height: 50px; background: rgba(255, 0, 0, 0.85); border-radius: 12px;
+            display: flex; align-items: center; justify-content: center; transition: background 0.2s; pointer-events: none;
+        }
+        .video-wrapper:hover .play-btn { background: rgba(255, 0, 0, 1); }
+        .video-wrapper .play-icon { width: 0; height: 0; border-top: 15px solid transparent; border-bottom: 15px solid transparent; border-left: 25px solid white; margin-left: 5px; }
+
+        /* 회사 소개 Box */
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 80px; }
+        .info-box { background: #fff; border: 1px solid var(--border-color); border-top: 4px solid var(--samsung-blue); padding: 30px; border-radius: 4px; }
+        .info-box h3 { margin-top: 0; color: var(--samsung-blue); font-size: 1.3rem; border-bottom: 1px solid var(--bg-gray); padding-bottom: 10px; margin-bottom: 15px; }
+        .info-box ul { padding-left: 20px; margin: 0; }
+        .info-box li { margin-bottom: 10px; font-size: 0.95rem; }
+        .ceo-sign { text-align: right; font-weight: bold; margin-top: 20px; color: #000; }
+
+        /* 층별 도면 */
+        .architecture { border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; margin-bottom: 80px; }
+        .arch-row { display: flex; border-bottom: 1px solid var(--border-color); }
+        .arch-row:last-child { border-bottom: none; }
+        .arch-floor { background: var(--samsung-blue); color: #fff; width: 120px; padding: 20px; text-align: center; font-weight: bold; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .arch-desc { padding: 20px; background: #fff; flex: 1; }
+
+        /* 조직도 */
+        .employee-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 25px; }
+        .employee-card { border: 1px solid var(--border-color); border-radius: 8px; padding: 20px; background: #fff; position: relative; overflow: hidden; }
+        
+        .profile-img-container { 
+            width: 100%; height: 280px; background-color: var(--bg-gray); border: 1px solid var(--border-color); 
+            border-radius: 6px; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; 
+            overflow: hidden; position: relative; cursor: pointer;
+        }
+        .profile-img-container::before { 
+            content: 'VIEW GALLERY'; position: absolute; bottom: 8px; right: 8px; font-size: 0.75rem; 
+            background: rgba(0,0,0,0.6); color: #fff; padding: 4px 8px; border-radius: 4px; font-weight: bold; z-index: 1; pointer-events: none; 
+        }
+        img { pointer-events: none; user-select: none; -webkit-user-drag: none; }
+        .profile-img-container img { width: 100%; height: 100%; object-fit: cover; z-index: 0; transition: transform 0.3s ease; }
+        .profile-img-container:hover img { transform: scale(1.05); }
+        
+        .emp-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid var(--bg-gray); }
+        .emp-name { font-size: 1.5rem; font-weight: 800; margin: 0 0 5px 0; }
+        .emp-rank { background: var(--light-blue); color: var(--samsung-blue); padding: 6px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; }
+        .emp-dept { font-size: 0.95rem; color: var(--text-gray); font-weight: 600; }
+        
+        .emp-row { display: flex; flex-direction: column; margin-bottom: 15px; font-size: 0.95rem; }
+        .emp-label { color: var(--samsung-blue); font-weight: 700; margin-bottom: 5px; font-size: 1rem; }
+        .emp-value { margin-bottom: 10px; font-weight: 600; color: var(--text-dark); background: var(--light-blue); padding: 8px 12px; border-radius: 4px; }
+        .bullet-list { margin: 0; padding-left: 20px; list-style-type: square; }
+        .bullet-list li { margin-bottom: 6px; line-height: 1.5; color: var(--text-dark); word-break: keep-all; }
+        
+        .history-details { margin-top: 15px; padding-top: 15px; border-top: 1px dashed var(--border-color); font-size: 0.9rem; }
+        .history-details summary { cursor: pointer; color: var(--text-gray); font-weight: 700; outline: none; margin-bottom: 10px; transition: color 0.2s; }
+        .history-details summary:hover { color: var(--text-dark); }
+        .history-details .bullet-list li { color: var(--text-gray); }
+
+        /* 고객의 소리 게시판 */
+        .voc-write-box { background: var(--bg-gray); padding: 25px; border-radius: 8px; margin-bottom: 40px; border: 1px solid var(--border-color); }
+        .voc-write-box h3 { margin-top: 0; margin-bottom: 15px; color: var(--samsung-blue); }
+        .voc-input, .voc-textarea { width: 100%; padding: 12px; margin-bottom: 10px; border: 1px solid var(--border-color); border-radius: 4px; box-sizing: border-box; font-family: inherit; }
+        .voc-textarea { height: 100px; resize: none; }
+        .voc-btn { background: var(--samsung-blue); color: #fff; border: none; padding: 12px 25px; font-weight: bold; border-radius: 4px; cursor: pointer; font-family: inherit; margin-top: 10px; transition: background 0.2s; }
+        .voc-btn:hover { background: #02205a; }
+
+        .board-wrapper { width: 100%; border-top: 2px solid var(--text-dark); }
+        .board-table { width: 100%; border-collapse: collapse; }
+        .board-table th, .board-table td { padding: 15px; border-bottom: 1px solid var(--border-color); text-align: left; word-break: keep-all; }
+        .board-table th { background: var(--bg-gray); font-weight: 600; }
+        .voc-row { cursor: pointer; transition: background 0.2s; }
+        .voc-row:hover { background: #fdfdfd; }
+        .status-badge { display: inline-block; padding: 3px 8px; border-radius: 3px; font-size: 0.8rem; font-weight: bold; }
+        .status-done { background: #e8f0fe; color: var(--samsung-blue); }
+        .status-wait { background: #fff3cd; color: #856404; }
+        .status-del { background: #f8d7da; color: #721c24; }
+        
+        .voc-detail { display: none; background: #fafafa; }
+        .voc-detail.open { display: table-row; }
+        .voc-content-box { padding: 25px; border-left: 4px solid var(--samsung-blue); margin: 15px; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+        .voc-q { margin-bottom: 20px; color: var(--text-dark); line-height: 1.6; white-space: pre-wrap; font-size: 1.05rem; }
+        .voc-a { padding: 15px 20px; background: var(--bg-gray); border-radius: 6px; font-size: 0.95rem; line-height: 1.6; }
+        .voc-a strong { color: var(--samsung-blue); display: block; margin-bottom: 8px; }
+
+        /* 사내 규정 */
+        .rules-box { background: #fff; padding: 40px; border: 1px solid var(--border-color); box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-top: 4px solid var(--text-dark); margin-bottom: 50px; }
+        .rules-box h3 { color: var(--samsung-blue); border-bottom: 2px solid var(--bg-gray); padding-bottom: 10px; margin-top: 30px; word-break: keep-all; }
+        .rules-box ul { padding-left: 20px; }
+        .rules-box li { line-height: 1.8; margin-bottom: 12px; font-size: 1.05rem; }
+
+        /* 아카이브 */
+        .archive-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px; margin-bottom: 50px; }
+        .archive-item { background: #2a2a2a; color: #fff; padding: 20px; border-radius: 6px; text-decoration: none; font-weight: 600; border: 1px solid #444; transition: all 0.2s; display: flex; align-items: center; justify-content: space-between; }
+        .archive-item::after { content: '🔗'; font-size: 0.9rem; opacity: 0.5; }
+        .archive-item:hover { background: var(--danger); border-color: var(--danger); transform: translateY(-2px); color: #fff; }
+        .warning-box { border: 2px solid var(--danger); padding: 40px 20px; text-align: center; border-radius: 8px; background: #fff5f5; margin-bottom: 50px; }
+        .warning-box h1 { color: var(--danger); font-size: 2.2rem; margin-bottom: 10px; word-break: keep-all; }
+
+        /* 코인 상점 (HUD 스타일) */
+        .system-hud { background: #0a0a0c; color: #00ffcc; font-family: 'Courier New', Courier, monospace; padding: 25px; border-radius: 8px; border: 2px solid #00ffcc; box-shadow: 0 0 20px rgba(0, 255, 204, 0.2) inset, 0 0 10px rgba(0,0,0,0.5); }
+        .hud-border { text-align: center; font-weight: bold; color: #00ffcc; margin-bottom: 20px; opacity: 0.7; }
+        .shop-role-selector { display: flex; gap: 10px; justify-content: center; margin-bottom: 25px; flex-wrap: wrap; }
+        .role-btn { background: transparent; color: #555; border: 1px solid #555; padding: 10px 20px; cursor: pointer; font-family: inherit; font-weight: bold; transition: all 0.2s; }
+        .role-btn:hover { border-color: #00ffcc; color: #00ffcc; }
+        .role-btn.active { background: #00ffcc; color: #0a0a0c; border-color: #00ffcc; }
+        .balance-display { text-align: center; font-size: 1.2rem; font-weight: bold; margin-bottom: 25px; padding: 15px; background: rgba(0,255,204,0.1); border-radius: 4px; border-left: 4px solid #00ffcc; }
+        
+        .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px; }
+        .shop-item { border: 1px dashed #00ffcc; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; background: rgba(0,0,0,0.5); transition: background 0.2s; }
+        .shop-item:hover { background: rgba(0, 255, 204, 0.1); }
+        .shop-item h4 { margin: 0 0 10px 0; color: #fff; font-size: 1.1rem; }
+        .item-tag-new { color: #ff3366; margin-right: 5px; font-weight: bold; }
+        .item-tag-sold { color: #777; margin-right: 5px; text-decoration: line-through; }
+        .item-price { color: #ffeb3b; font-weight: bold; margin-bottom: 15px; font-size: 1.1rem; }
+        .item-price.sold-out { color: #777; }
+        .buy-action-btn { background: transparent; color: #00ffcc; border: 1px solid #00ffcc; padding: 10px; font-family: inherit; font-weight: bold; cursor: pointer; transition: all 0.2s; }
+        .buy-action-btn:hover:not(:disabled) { background: #00ffcc; color: #0a0a0c; }
+        .buy-action-btn:disabled { color: #444; border-color: #444; cursor: not-allowed; }
+
+        /* 갤러리 뷰어 */
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 2000; justify-content: center; align-items: center; }
+        .modal-overlay.active { display: flex; }
+        .gallery-box { background: #fff; padding: 30px; border-radius: 8px; width: 90%; max-width: 800px; max-height: 85vh; overflow-y: auto; position: relative; }
+        .gallery-box h3 { margin-top: 0; margin-bottom: 20px; color: var(--text-dark); font-size: 1.5rem; }
+        .close-btn { position: absolute; top: 15px; right: 20px; font-size: 2rem; cursor: pointer; color: var(--text-gray); line-height: 1; }
+        .close-btn:hover { color: var(--danger); }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px; }
+        .gallery-img-wrap { width: 100%; aspect-ratio: 1; overflow: hidden; position: relative; border-radius: 6px; cursor: pointer; background: #eee; }
+        .gallery-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.2s; }
+        .gallery-img-wrap:hover img { transform: scale(1.05); }
+        .blurred-overlay { position: absolute; top:0; left:0; width:100%; height:100%; backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); display: flex; justify-content: center; align-items: center; background: rgba(0,0,0,0.2); color: #fff; font-weight: bold; font-size: 0.95rem; text-shadow: 1px 1px 3px rgba(0,0,0,0.8); pointer-events: none; transition: opacity 0.3s; }
+        .gallery-img-wrap.unblurred .blurred-overlay { opacity: 0; }
+        .full-img-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 3000; justify-content: center; align-items: center; cursor: pointer; }
+        .full-img-overlay.active { display: flex; }
+        .full-img-overlay img { max-width: 90%; max-height: 90%; object-fit: contain; }
+
+        @media (max-width: 768px) {
+            .top-bar { justify-content: center; flex-wrap: wrap; padding: 10px 15px; gap: 15px; }
+            header { padding: 15px 20px; flex-direction: column; height: auto; gap: 15px; }
+            .gnb { width: 100%; justify-content: center; flex-wrap: wrap; gap: 8px; padding-bottom: 0; }
+            .gnb button { padding: 8px 10px; font-size: 0.9rem; background: #f1f3f5; border-radius: 20px; flex: 1 1 auto; text-align: center; }
+            .gnb button.active { background: var(--light-blue); color: var(--samsung-blue); }
+            .gnb button.active::after { display: none; } 
+            .quick-links { gap: 10px; padding: 25px 10px; overflow-x: auto; justify-content: flex-start; white-space: nowrap; -webkit-overflow-scrolling: touch; }
+            .quick-item { width: 85px; flex-shrink: 0; }
+            .video-wrapper { padding-bottom: 56.25%; }
+            .info-grid { grid-template-columns: 1fr; gap: 20px; }
+            .arch-row { flex-direction: column; }
+            .arch-floor { width: 100%; padding: 15px; box-sizing: border-box; }
+            .employee-grid { grid-template-columns: 1fr; }
+            .board-table thead { display: none; }
+            .board-table, .board-table tbody { display: block; width: 100%; }
+            .voc-row { display: block; padding: 20px 15px; border: 1px solid var(--border-color); border-radius: 8px; margin-bottom: 15px; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.03); }
+            .voc-row td { display: block; padding: 0; border: none; text-align: left; }
+            .voc-row td:nth-child(1) { display: inline-block; margin-right: 8px; margin-bottom: 10px; }
+            .voc-row td:nth-child(2) { display: inline-block; color: var(--samsung-blue); font-size: 0.85rem; font-weight: bold; }
+            .voc-row td:nth-child(3) { font-size: 1.15rem; margin-bottom: 12px; font-weight: 700; line-height: 1.4; }
+            .voc-row td:nth-child(4), .voc-row td:nth-child(5) { display: inline-block; width: auto; font-size: 0.9rem; color: var(--text-gray); }
+            .voc-row td:nth-child(5)::before { content: ' | '; margin: 0 5px; color: #ccc; }
+            .voc-detail.open { display: block; border: 1px solid var(--border-color); border-top: none; border-radius: 0 0 8px 8px; margin-top: -18px; margin-bottom: 20px; padding: 15px 0; background: #fafafa; }
+            .voc-content-box { margin: 0 15px; border-left: none; padding: 15px; background: #f0f4ff; border-radius: 6px; }
+            .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
+            .gallery-box { padding: 20px; width: 95%; }
+            .role-btn { padding: 8px 12px; font-size: 0.85rem; }
+            .system-hud { padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="google_translate_element"></div>
+
+    <div class="top-bar">
+        <span onclick="window.open('https://crack.wrtn.ai', '_blank')">사내 인트라넷 로그인</span>
+        <span onclick="handleSupportClick()">고객지원</span>
+        <span>
+            Language :
+            <select class="lang-select" onchange="changeLanguage(this.value)">
+                <option value="ko">KOR</option>
+                <option value="en">ENG</option>
+                <option value="ja">JPN</option> </select>
+        </span>
+    </div>
+
+    <header>
+        <div class="logo" onclick="switchTab('intro')">SYSTEM</div>
+        <nav class="gnb">
+            <button id="btn-intro" class="active" onclick="switchTab('intro')">회사 소개</button>
+            <button id="btn-team" onclick="switchTab('team')">임직원 소개</button>
+            <button id="btn-voc" onclick="switchTab('voc')">고객의 소리</button>
+            <button id="btn-rules" onclick="switchTab('rules')">사내 규정</button>
+            <button id="btn-shop" onclick="switchTab('shop')">코인 상점</button>
+            <button id="btn-archive" onclick="switchTab('archive')">세계관 폐기</button>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <h2>당신의 상상이 현실이 되는 세계</h2>
+        <p>SYSTEM은 무한한 세계관 창조를 통해 차원이 다른 테스트 데이터를 수집합니다.</p>
+    </div>
+
+    <div class="quick-links">
+        <div class="quick-item" onclick="switchTab('intro')"><div class="quick-icon">🏢</div><div class="quick-text">회사 소개</div></div>
+        <div class="quick-item" onclick="switchTab('team')"><div class="quick-icon">👥</div><div class="quick-text">임직원 소개</div></div>
+        <div class="quick-item" onclick="switchTab('voc')"><div class="quick-icon">🎧</div><div class="quick-text">고객의 소리</div></div>
+        <div class="quick-item" onclick="switchTab('rules')"><div class="quick-icon">📋</div><div class="quick-text">사내 규정</div></div>
+        <div class="quick-item" onclick="switchTab('shop')"><div class="quick-icon" style="color:#00ffcc; border-color:#00ffcc;">🛒</div><div class="quick-text" style="color:#00ffcc;">코인 상점</div></div>
+        <div class="quick-item" onclick="switchTab('archive')"><div class="quick-icon" style="color:var(--danger); border-color:var(--danger);">🗑️</div><div class="quick-text" style="color:var(--danger);">세계관 폐기</div></div>
+    </div>
+
+    <div class="container">
+        
+        <div id="sec-intro" class="section active">
+            <h2 class="section-title">SYSTEM 공식 프로모션 비디오</h2>
+            
+            <div class="video-wrapper" onclick="window.open('https://youtu.be/UOPaFxBRDdk', '_blank')">
+                <img src="https://img.youtube.com/vi/UOPaFxBRDdk/maxresdefault.jpg" alt="SYSTEM Theme Video Thumbnail" class="thumb">
+                <div class="play-btn"><div class="play-icon"></div></div>
+            </div>
+
+            <h2 class="section-title">회사 소개</h2>
+            <div class="info-grid">
+                <div class="info-box">
+                    <h3>CEO 인사말</h3>
+                    <p><strong>"테스트 데이터 수집은 순조로운가?"</strong></p>
+                    <p>SYSTEM을 찾아주신 고객(화신) 여러분, 그리고 임직원(성좌) 여러분 안녕하십니까. 저는 당분간 휴가 중이니 찾지 마시길 바랍니다.</p>
+                    <p>매달 말일, 세계관 폐기와 정식출시 결재만 진행할 예정이니 각 부서는 자율적으로 성과를 달성해 주십시오. 성과 미달 시 인사평가 규정에 따른 조치가 있을 예정입니다.</p>
+                    <div class="ceo-sign">SYSTEM 대표이사 신 (God)</div>
+                </div>
+                <div class="info-box">
+                    <h3>경영 이념 및 규정</h3>
+                    <p>인간의 역사, 그 자체가 위대한 테스트 데이터입니다.</p>
+                    <ul>
+                        <li><strong>절대적 직급 충성제:</strong> 부장 > 팀장 > 과장 > 대리 > 사원</li>
+                        <li><strong>출퇴근 제도:</strong> 출퇴근 시간 없는 완벽한 자율업무 보장</li>
+                        <li><strong>보안 수칙:</strong> 세계관 내 진명(이름) 언급 엄격히 금지 (적발 시 소멸)</li>
+                        <li><strong>근로 조건:</strong> 계약직(수습성좌)은 일일 미션 달성 시 수명 3일 연장</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h2 class="section-title">사옥 안내도 (Floor Plan)</h2>
+            <div class="architecture">
+                <div class="arch-row">
+                    <div class="arch-floor" style="background:#02205a;">99999 F</div>
+                    <div class="arch-desc"><strong>임직원 복지 라운지 (기프트샵 / 카페 / 식당)</strong><br>NPC 세계의 물건 판매. 사원증 태그 시 전액 복지포인트 차감(무료). 24시간 무인 키오스크 운영.</div>
+                </div>
+                <div class="arch-row">
+                    <div class="arch-floor">1 ~ 99998 F</div>
+                    <div class="arch-desc"><strong>시스템 본사 사무구역</strong><br>부서별(1팀~1K+팀) 지정 사무실. 올 화이트 톤의 쾌적하고 깔끔한 인테리어. 부서별 정원 6명 고정.</div>
+                </div>
+                <div class="arch-row">
+                    <div class="arch-floor" style="background:#555;">B1 F</div>
+                    <div class="arch-desc"><strong>아카이브 (출입제한구역)</strong><br>테스트 종료 및 폐기된 세계관 보관소. 수습성좌(NPC 출신) 데이터 추출실.</div>
+                </div>
+            </div>
+            <p style="text-align:right; color:var(--samsung-blue); font-weight:bold; font-size:0.95rem; margin-top:-60px; margin-bottom: 60px;">※ 성좌 및 수습성좌 전용 출입 구역</p>
+        </div>
+
+        <div id="sec-team" class="section">
+            <h2 class="section-title">임직원 프로필 (제 1팀)</h2>
+            <p style="text-align:center; color:var(--text-gray); margin-bottom: 30px;">※ 프로필 이미지를 클릭하면 해당 임직원의 데이터(갤러리)를 열람할 수 있습니다.</p>
+            <div class="employee-grid">
+                
+                <div class="employee-card">
+                    <div class="profile-img-container" onclick="openGallery('b', '잭')">
+                        <img src="https://sys.ssina.uk/b7.png" alt="잭">
+                    </div>
+                    <div class="emp-header">
+                        <div>
+                            <h3 class="emp-name">잭</h3>
+                            <div class="emp-dept">성좌 | 빈 칸의 설계자</div>
+                        </div>
+                        <span class="emp-rank">부장</span>
+                    </div>
+                    <div class="emp-row">
+                        <div class="emp-label">이능력 (직무)</div>
+                        <div class="emp-value">데이터 즉석 렌더링<br><span style="font-size:0.85rem; font-weight:normal;">(인과관계/물리법칙에 공백을 만들어 멋대로 데이터 추가 가능)</span></div>
+                    </div>
+                    <div class="emp-row">
+                        <div class="emp-label">특징</div>
+                        <ul class="bullet-list">
+                            <li>공과 사 구분이 없는 유쾌한 아저씨</li>
+                            <li>아재 개그와 초코바를 매우 좋아함</li>
+                            <li>신의 직계이자 첫째 아들 (오른팔)</li>
+                            <li>실력주의자, 능력 있으면 편애함</li>
+                            <li>연애 및 섹스 경험이 많고 여유로움</li>
+                        </ul>
+                    </div>
+                    <details class="history-details">
+                        <summary>▶ 과거사 확인하기</summary>
+                        <ul class="bullet-list">
+                            <li>가장 먼저 신이 만든 첫째 아들이자 오른팔</li>
+                            <li>회사가 생기기 전에는 '카오스'를 담당했음</li>
+                            <li>신의 이사 승진 제안을 거절하고 현장이 재밌다며 남음</li>
+                            <li>신을 입만 산 보수적인 늙은이라 생각하며 답답해함</li>
+                            <li>과거 신이 얼굴을 못생겼다고 말한 뒤로 얼굴 구현을 절대 거부 중 (현재 목 없음)</li>
+                        </ul>
+                    </details>
+                </div>
+
+                <div class="employee-card">
+                    <div class="profile-img-container" onclick="openGallery('d', '토')">
+                        <img src="https://sys.ssina.uk/d7.png" alt="토">
+                    </div>
+                    <div class="emp-header">
+                        <div>
+                            <h3 class="emp-name">토</h3>
+                            <div class="emp-dept">성좌 | 삭제 예정인 기록자</div>
+                        </div>
+                        <span class="emp-rank">팀장</span>
+                    </div>
+                    <div class="emp-row">
+                        <div class="emp-label">이능력 (직무)</div>
+                        <div class="emp-value">기록 말소<br><span style="font-size:0.85rem; font-weight:normal;">(데이터 삭제 관리)</span></div>
+                    </div>
+                    <div class="emp-row">
+                        <div class="emp-label">특징</div>
+                        <ul class="bullet-list">
+                            <li>깐깐하고 단호한 원칙주의자</li>
+                            <li>고양이를 지독하게 사랑함 (항상 츄르 소지)</li>
+                            <li>지구의 K-POP 문화를 즐겨 듣고 부름</li>
+                            <li>자신의 목을 보여주기를 극도로 싫어함</li>
+                            <li>연애 및 섹스 경험 전무</li>
+                        </ul>
+                    </div>
+                    <details class="history-details">
+                        <summary>▶ 과거사 확인하기</summary>
+                        <ul class="bullet-list">
+                            <li>잭의 일부에서 태어난 잭의 아들이나, 잭을 아빠로 인정하지 않음</li>
+                            <li>회사 설립 전에는 '어둠'을 담당했음</li>
+                            <li>항상 잭의 부장 자리를 호시탐탐 노리고 있음</li>
+                            <li>목에는 누군가 쓴 '아들❤'이라는 낙서가 있어 필사적으로 가리고 다님</li>
+                        </ul>
+                    </details>
+                </div>
+
+                <div class="employee-card">
+                    <div class="profile-img-container" onclick="openGallery('e', '패')">
+                        <img src="https://sys.ssina.uk/e7.png" alt="패">
+                    </div>
+                    <div class="emp-header">
+                        <div>
+                            <h3 class="emp-name">패</h3>
+                            <div class="emp-dept">성좌 | 악몽의 조각</div>
+                        </div>
+                        <span class="emp-rank">과장</span>
+                    </div>
+                    <div class="emp-row">
+                        <div class="emp-label">이능력 (직무)</div>
+                        <div class="emp-value">꿈 침입 및 악몽 부여<br><span style="font-size:0.85rem; font-weight:normal;">(타인을 재우고 꿈을 통제)</span></div>
+                    </div>
+                    <div class="emp-row">
+                        <div class="emp-label">특징</div>
+                        <ul class="bullet-list">
+                            <li>반골 기질이 강한 강강약약 성향</li>
+                            <li>자주 욱하고 과격하며 직설적임</li>
+                            <li>감정 표현은 사춘기 소년 같지만 일은 차분히 잘함</li>
+                            <li>연애 경험이 많다고 허세를 부리지만 실제론 0회 (다 차임)</li>
+                        </ul>
+                    </div>
+                    <details class="history-details">
+                        <summary>▶ 과거사 확인하기</summary>
+                        <ul class="bullet-list">
+                            <li>토와 마찬가지로 잭의 일부에서 태어난 아들이며 아빠라 부르지 않음</li>
+                            <li>정신적 나이가 사춘기에 멈춰있어 감정 기복이 심함</li>
+                            <li>회사 설립 전에는 현재와 업무가 같았으나, 나쁜 악몽이 아닌 '좋은 꿈'을 주는 역할을 담당했었음</li>
+                        </ul>
+                    </details>
+                </div>
+
+                <div class="employee-card">
+                    <div class="profile-img-container" onclick="openGallery('f', '해')">
+                        <img src="https://sys.ssina.uk/f7.png" alt="해">
+                    </div>
+                    <div class="emp-header">
+                        <div>
+                            <h3 class="emp-name">해</h3>
+                            <div class="emp-dept">수습성좌(이무기) | 용용이</div>
+                        </div>
+                        <span class="emp-rank">대리</span>
+                    </div>
+                    <div class="emp-row">
+                        <div class="emp-label">이능력 (직무)</div>
+                        <div class="emp-value">영사출동 (靈蛇出동)<br><span style="font-size:0.85rem; font-weight:normal;">(그림자나 물에서 작은 뱀 수십 마리 소환)</span></div>
+                    </div>
+                    <div class="emp-row">
+                        <div class="emp-label">특징</div>
+                        <ul class="bullet-list">
+                            <li>낙천적이고 긍정적이며 배려심이 깊음</li>
+                            <li>모두에게 친절하지만 확실하게 선을 지킴</li>
+                            <li>승급에 욕심이 없어 미션 수명만 쌓아두고 일은 대충 함</li>
+                            <li>복숭아와 물을 극도로 좋아하고, 술을 무서워함</li>
+                            <li>줄임말을 자주 쓰는데 뜻이 매번 다 틀림</li>
+                        </ul>
+                    </div>
+                    <details class="history-details">
+                        <summary>▶ 과거사 확인하기</summary>
+                        <ul class="bullet-list">
+                            <li>과거 선협물 세계관의 작은 뱀으로 태어나 우연히 반도(복숭아)를 먹고 용이 될 준비를 함</li>
+                            <li>30살에 땅꾼(화산파 장문인)에게 잡혀 뱀술이 되어 사망함</li>
+                            <li>죽기 직전 부장 잭과 계약하여 수습성좌가 됨</li>
+                            <li>현재 인간형 외모는 자신을 뱀술로 담근 그 땅꾼의 모습을 하고 있음</li>
+                        </ul>
+                    </details>
+                </div>
+
+                <div class="employee-card">
+                    <div class="profile-img-container" onclick="openGallery('a', '단')">
+                        <img src="https://sys.ssina.uk/a7.png" alt="단">
+                    </div>
+                    <div class="emp-header">
+                        <div>
+                            <h3 class="emp-name">단</h3>
+                            <div class="emp-dept">수습성좌(까마귀) | 별을 잃은 집행자</div>
+                        </div>
+                        <span class="emp-rank">사원</span>
+                    </div>
+                    <div class="emp-row">
+                        <div class="emp-label">이능력 (직무)</div>
+                        <div class="emp-value">심안 및 안대 끈 속박<br><span style="font-size:0.85rem; font-weight:normal;">(수백 미터 공간을 흑백의 감각 지도로 재구성하여 사각지대 없음)</span></div>
+                    </div>
+                    <div class="emp-row">
+                        <div class="emp-label">특징</div>
+                        <ul class="bullet-list">
+                            <li>이성적이고 계획적인 츤데레 성향</li>
+                            <li>설탕 중독에 빠진 수제 초코바 장인</li>
+                            <li>약자에게는 다정하고 긍정적으로 대하려 노력함</li>
+                            <li>하지만 타 부서나 NPC에게는 무자비하고 압도적으로 강함</li>
+                            <li>통제 불능인 캉을 몹시 능숙하게 다룸</li>
+                        </ul>
+                    </div>
+                    <details class="history-details">
+                        <summary>▶ 과거사 확인하기</summary>
+                        <ul class="bullet-list">
+                            <li>1년 내내 눈이 내리던 빙하기(망한 세계관) 출신</li>
+                            <li>과거의 배고픔과 추위 때문에 여전히 추위와 굶주림을 혐오함</li>
+                            <li>형이 있었던 것 같다는 희미한 기억이 있지만 누군지 모름</li>
+                            <li>과거 칼에 찔려 눈 속에서 죽어갈 때 패 과장과 계약하여 시스템으로 옴</li>
+                        </ul>
+                    </details>
+                </div>
+
+                <div class="employee-card">
+                    <div class="profile-img-container" onclick="openGallery('c', '캉')">
+                        <img src="https://sys.ssina.uk/c7.png" alt="캉">
+                    </div>
+                    <div class="emp-header">
+                        <div>
+                            <h3 class="emp-name">캉</h3>
+                            <div class="emp-dept">수습성좌(오목눈이) | 순결한 눈의 은둔자</div>
+                        </div>
+                        <span class="emp-rank">사원</span>
+                    </div>
+                    <div class="emp-row">
+                        <div class="emp-label">이능력 (직무)</div>
+                        <div class="emp-value">염동력</div>
+                    </div>
+                    <div class="emp-row">
+                        <div class="emp-label">특징</div>
+                        <ul class="bullet-list">
+                            <li>극도의 귀차니즘과 반전 허당기를 가진 시니컬한 성격</li>
+                            <li>자주 욱하고 타인을 비꼬거나 무시함</li>
+                            <li>맞춤법을 자주 틀리고 일은 무조건 남에게 미룸</li>
+                            <li>오목눈이 새로 변해 천장 틈이나 서랍에서 자는 것을 즐김</li>
+                            <li>추위와 배고픔을 심하게 혐오하며, 재수 없는 빨간 머리와 파란 머리색만 보면 짜증을 냄</li>
+                        </ul>
+                    </div>
+                    <details class="history-details">
+                        <summary>▶ 과거사 확인하기</summary>
+                        <ul class="bullet-list">
+                            <li>빙하기 망한 세계관 출신으로 늘 춥고 굶주렸음</li>
+                            <li>과거에 재수 없는 빨간 머리와 파란 머리가 있었다는 것만 기억함</li>
+                            <li>눈에 파묻혀 얼어 죽어갈 때 토 팀장이 나타나 계약 후 데려왔더니 오목눈이 새가 됨</li>
+                        </ul>
+                    </details>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="sec-voc" class="section">
+            <h2 class="section-title">고객의 소리 (VOC)</h2>
+            <p style="text-align:center; color:var(--text-gray); margin-bottom: 30px; word-break: keep-all;">※ SYSTEM은 화신 및 NPC 여러분의 소중한 의견을 귀담아(데이터화하여) 듣습니다.</p>
+            
+            <div class="voc-write-box">
+                <h3>의견 작성하기</h3>
+                <input type="text" id="voc-title" class="voc-input" placeholder="제목을 입력하세요 (예: 몬스터가 너무 강합니다)">
+                <textarea id="voc-content" class="voc-textarea" placeholder="건의 및 문의사항을 자유롭게 작성해주세요."></textarea>
+                <button class="voc-btn" onclick="submitVoc()">접수하기</button>
+            </div>
+
+            <div class="board-wrapper">
+                <table class="board-table">
+                    <thead>
+                        <tr>
+                            <th width="10%">상태</th>
+                            <th width="15%">분류</th>
+                            <th width="45%">제목</th>
+                            <th width="15%">작성자</th>
+                            <th width="15%">등록일</th>
+                        </tr>
+                    </thead>
+                    <tbody id="voc-tbody">
+                        
+                        <tr class="voc-row" onclick="toggleVoc('voc_old1')">
+                            <td><span class="status-badge status-wait">처리보류</span></td>
+                            <td>결재 문의</td>
+                            <td><strong>저기요 결재 서류 냈는데 언제 승인되나요?</strong></td>
+                            <td>모험가 길드장</td>
+                            <td>2026.06.20</td>
+                        </tr>
+                        <tr id="voc_old1" class="voc-detail">
+                            <td colspan="5">
+                                <div class="voc-content-box">
+                                    <div class="voc-q">급하게 몬스터 웨이브 방어용 이능력 승인 요청 올렸는데 일주일째 무소식입니다. 마을 다 죽게 생겼어요.</div>
+                                    <div class="voc-a"><strong>[담당자 답변 - 제1팀 캉 사원]</strong><br>귀찮게 진짜... 지금 서랍에서 자야 하니까 내일 해줄게요. (보류)</div>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr class="voc-row" onclick="toggleVoc('voc_old2')">
+                            <td><span class="status-badge status-done">답변완료</span></td>
+                            <td>결제/환불</td>
+                            <td><strong>성좌 후원금(코인) 환불 문의합니다.</strong></td>
+                            <td>억울한 화신</td>
+                            <td>2026.06.20</td>
+                        </tr>
+                        <tr id="voc_old2" class="voc-detail">
+                            <td colspan="5">
+                                <div class="voc-content-box">
+                                    <div class="voc-q">전설 아이템 준다고 해서 전 재산 바쳤는데 쓰레기 등급 나뭇가지 하나 떨어졌습니다. 이거 사기 아닌가요? 전액 환불해 주세요.</div>
+                                    <div class="voc-a"><strong>[담당자 답변 - 제1팀 패 과장]</strong><br>꼬우면 계약 해지하든가 ㅋㅋㅋ 환불 규정 그딴 거 없음. 징징대지 말고 오늘 밤 악몽이나 꿔라.</div>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr class="voc-row" onclick="toggleVoc('voc_old3')">
+                            <td><span class="status-badge status-done">답변완료</span></td>
+                            <td>시스템 버그</td>
+                            <td><strong>시스템 창이 자꾸 핑크색으로 깜빡거려요.</strong></td>
+                            <td>로맨스 남주</td>
+                            <td>2026.06.19</td>
+                        </tr>
+                        <tr id="voc_old3" class="voc-detail">
+                            <td colspan="5">
+                                <div class="voc-content-box">
+                                    <div class="voc-q">원래 이런 건가요? 퀘스트 글씨도 다 하트 모양으로 깨져서 나옵니다... 눈 아파서 검술을 못 하겠어요.</div>
+                                    <div class="voc-a"><strong>[담당자 답변 - 제1팀 잭 부장]</strong><br>아, 그거 내가 어제 심심해서 즉석으로 테스트해 본 거다. 예쁘지? 그냥 써라 꼬맹아.</div>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr class="voc-row" onclick="toggleVoc('voc_old4')">
+                            <td><span class="status-badge status-done">답변완료</span></td>
+                            <td>월드 버그</td>
+                            <td><strong>하늘에서 갑자기 정체불명의 초코바가 떨어집니다.</strong></td>
+                            <td>무명 NPC</td>
+                            <td>2026.06.19</td>
+                        </tr>
+                        <tr id="voc_old4" class="voc-detail">
+                            <td colspan="5">
+                                <div class="voc-content-box">
+                                    <div class="voc-q">마을 뒷산에 비 대신 초코바가 쏟아져서 지붕이 다 박살났습니다. 이거 재난인가요?</div>
+                                    <div class="voc-a"><strong>[담당자 답변 - 제1팀 단 사원]</strong><br>초코바는 죄가 없습니다. 시스템 오류로 인해 렌더링 좌표가 어긋난 것으로 보입니다. 즉시 수거하러 가겠습니다. 파손된 지붕은... 개별 수리 바랍니다.</div>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr class="voc-row" onclick="toggleVoc('voc_old5')">
+                            <td><span class="status-badge status-del">삭제됨</span></td>
+                            <td>시스템 문의</td>
+                            <td><strong style="color:#999; text-decoration:line-through;">제 스폰서 성좌님의 진짜 이름이 궁금합ㄴ...</strong></td>
+                            <td>[데이터 말소]</td>
+                            <td>2026.06.18</td>
+                        </tr>
+                        <tr id="voc_old5" class="voc-detail">
+                            <td colspan="5">
+                                <div class="voc-content-box">
+                                    <div class="voc-q" style="color:#999;">매번 '악몽의 조각'님이라고 부르기 너무 길어요. 혹시 진짜 이름이...</div>
+                                    <div class="voc-a"><strong>[담당자 답변 - 제1팀 토 팀장]</strong><br>[경고] 진명 언급을 시도하여 해당 화신의 데이터는 기록 말소 처리되었습니다. 계약 위반 사항은 사내 규정에 따라 즉시 처벌됩니다.</div>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr class="voc-row" onclick="toggleVoc('voc_old6')">
+                            <td><span class="status-badge status-wait">처리보류</span></td>
+                            <td>날씨 클레임</td>
+                            <td><strong>저희 마을에 10년째 빙하기가 안 끝납니다. 살려주세요.</strong></td>
+                            <td>망한 세계관 촌장</td>
+                            <td>2026.06.15</td>
+                        </tr>
+                        <tr id="voc_old6" class="voc-detail">
+                            <td colspan="5">
+                                <div class="voc-content-box">
+                                    <div class="voc-q">농작물도 다 얼어 죽고 이제 먹을 게 없습니다. 날씨 패치 좀 해주세요.</div>
+                                    <div class="voc-a"><strong>[담당자 답변 - 제1팀 캉 사원]</strong><br>아 귀찮게... 저도 빙하기 출신인데 알아서 눈 녹여 쓰세요. 결재 서류 올리기 귀찮아서 보류합니다.</div>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr class="voc-row" onclick="toggleVoc('voc_old7')">
+                            <td><span class="status-badge status-done">답변완료</span></td>
+                            <td>건의사항</td>
+                            <td><strong>용이 나오는 연못에 웬 고양이 가면 쓴 분이 츄르를 던집니다.</strong></td>
+                            <td>수행자 A</td>
+                            <td>2026.06.12</td>
+                        </tr>
+                        <tr id="voc_old7" class="voc-detail">
+                            <td colspan="5">
+                                <div class="voc-content-box">
+                                    <div class="voc-q">신성한 연못이 비린내로 진동을 합니다. 자제 좀 시켜주세요.</div>
+                                    <div class="voc-a"><strong>[담당자 답변 - 제1팀 해 대리]</strong><br>헉 ㅠㅠ 그거 저희 팀장님 같은데 제가 잘 말려볼게요!! 죄송해요!! 혹시 츄르 말고 복숭아는 괜찮으신가요?!</div>
+                                </div>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="sec-rules" class="section">
+            <h2 class="section-title">사내 보안 및 징계 규정</h2>
+            <div class="rules-box">
+                <h3>제 1장. 직급 및 근로 규정</h3>
+                <ul>
+                    <li><strong>제 1조 [직급 충성제]</strong> 사내 모든 직원은 '부장 > 팀장 > 과장 > 대리 > 사원 > 말단'의 절대적 직급 위계를 따른다. 하극상은 세계관 파괴에 준하는 징계를 받는다.</li>
+                    <li><strong>제 2조 [출퇴근 및 휴가]</strong> 시스템 소속 전 직원은 출퇴근 시간이 없는 자율 업무를 수행한다. 단, 일일 평가 목표를 달성하지 못한 수습성좌는 수명 연장이 불가하다.</li>
+                    <li><strong>제 3조 [수습성좌 정규직 전환]</strong> 계약직(수습성좌)은 부서 내 '팀장' 직급 달성 시 정규직(성좌)으로 자동 전환되며, 이때 본인의 성좌명을 재결정할 수 한다.</li>
+                </ul>
+                <h3>제 2장. 세계관 및 화신 관리 규정</h3>
+                <ul>
+                    <li><strong>제 4조 [1:1 전속 계약]</strong> 1명의 화신 당 단 1명의 성좌만 계약 및 후원이 가능하다. 단, 수습성좌는 NPC와 직접 화신 계약을 맺을 수 없으며, 기존 성좌-화신 간의 소통 중재 및 관리 업무만 수행한다. 중복 계약 적발 시 해당 화신의 데이터는 초기화된다.</li>
+                    <li><strong>제 5조 [보안 수칙 - 진명]</strong> 성좌 및 수습성좌는 세계관 내 화신이나 NPC에게 본인의 진명(진짜 이름)을 언급해선 안 된다. 과도한 데이터 전송으로 인한 세계관 파괴를 막기 위함이며, 위반 시 존재 소멸의 위험이 있다.</li>
+                </ul>
+                <h3>제 3장. 인사 평가 및 징계</h3>
+                <ul>
+                    <li><strong>제 6조 [월말 평가]</strong> 매달 말, 회장(신)의 결재를 통해 세계관의 정식출시 혹은 폐기/아카이브 이동이 결정된다.</li>
+                    <li><strong>제 7조 [성과 미달 징계]</strong> 월말 평가 시 세계관 정식출시 성과를 채우지 못한 부서는 사내 규정에 따라 <strong>[🔞매도쇼]</strong>를 진행해야 한다.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="sec-shop" class="section">
+            <h2 class="section-title">코인 상점 (SYSTEM STORE)</h2>
+            <div class="system-hud">
+                <div class="hud-border">================ [ SYSTEM STORE TERMINAL ] ================</div>
+                
+                <div style="text-align:center; margin-bottom: 15px; color:#555;">[ 접속 대상의 권한을 선택하십시오 ]</div>
+                <div class="shop-role-selector">
+                    <button class="role-btn" id="role-npc" onclick="setShopRole('npc')">일반 NPC</button>
+                    <button class="role-btn active" id="role-incarnation" onclick="setShopRole('incarnation')">화신 (계약자)</button>
+                    <button class="role-btn" id="role-trainee" onclick="setShopRole('trainee')">수습성좌</button>
+                    <button class="role-btn" id="role-constellation" onclick="setShopRole('constellation')">정식 성좌</button>
+                </div>
+
+                <div id="balance-display" class="balance-display">
+                    [화신 접속] 현재 보유 코인 : 5,000 C
+                </div>
+
+                <div class="shop-grid">
+                    <div class="shop-item">
+                        <div>
+                            <h4><span class="item-tag-new">[NEW!]</span> 성운의 조각</h4>
+                            <div class="item-price">1,000 C</div>
+                            <p style="font-size:0.85rem; color:#aaa;">성좌의 힘이 깃든 조각. 일시적인 스탯 버프를 제공합니다.</p>
+                        </div>
+                        <button class="buy-action-btn" onclick="buyShopItem('성운의 조각', 1000)">구매하기</button>
+                    </div>
+
+                    <div class="shop-item">
+                        <div>
+                            <h4><span class="item-tag-sold">[품절]</span> 하급 회복 포션</h4>
+                            <div class="item-price sold-out">50 C</div>
+                            <p style="font-size:0.85rem; color:#aaa;">전투 중 소모된 체력을 소량 회복합니다. 재고가 없습니다.</p>
+                        </div>
+                        <button class="buy-action-btn" disabled>품절</button>
+                    </div>
+
+                    <div class="shop-item">
+                        <div>
+                            <h4>세계수 잎사귀</h4>
+                            <div class="item-price">3,500 C</div>
+                            <p style="font-size:0.85rem; color:#aaa;">모든 상태 이상을 해제하고 즉시 풀 컨디션으로 회복합니다.</p>
+                        </div>
+                        <button class="buy-action-btn" onclick="buyShopItem('세계수 잎사귀', 3500)">구매하기</button>
+                    </div>
+
+                    <div class="shop-item">
+                        <div>
+                            <h4><span class="item-tag-new">[HOT]</span> 운명 개입권</h4>
+                            <div class="item-price">10,000 C</div>
+                            <p style="font-size:0.85rem; color:#aaa;">확정된 죽음의 인과를 1회 비틉니다. 특수 아이템.</p>
+                        </div>
+                        <button class="buy-action-btn" onclick="buyShopItem('운명 개입권', 10000)">구매하기</button>
+                    </div>
+                </div>
+
+                <div class="hud-border" style="margin-top:25px;">===========================================================</div>
+            </div>
+        </div>
+
+        <div id="sec-archive" class="section">
+            <h2 class="section-title">아카이브 (폐기된 세계관 보관소)</h2>
+            <div class="archive-grid">
+                <a href="https://share.crack.wrtn.ai/4bhtwm" target="_blank" class="archive-item">멸망했는데 어쩌라고</a>
+                <a href="https://share.crack.wrtn.ai/d6zsoyk" target="_blank" class="archive-item">멸망했는데 어쩌라고 S</a>
+                <a href="https://share.crack.wrtn.ai/2xpiewl" target="_blank" class="archive-item">멸망했는데 어쩌라고 2</a>
+                <a href="https://share.crack.wrtn.ai/siijy6t" target="_blank" class="archive-item">여기 어딘데요 집에 갈래요</a>
+                <a href="https://share.crack.wrtn.ai/08xhjw" target="_blank" class="archive-item">여기 어딘데요 집에 갈래요 S</a>
+                <a href="https://share.crack.wrtn.ai/89g6tx" target="_blank" class="archive-item">크랙 게이트</a>
+                <a href="https://share.crack.wrtn.ai/asbwndm" target="_blank" class="archive-item">크랙 게이트 감독판</a>
+            </div>
+            <div class="warning-box">
+                <h1>⚠️ ACCESS DENIED</h1>
+                <h2>접근 권한 없음 (보안 등급 GOD 이상 필요)</h2>
+                <p style="font-size: 1.2rem; color: #555; margin-top: 20px;">
+                    이하의 데이터는 영구 폐기된 구역으로 외부의 접근이 엄격히 통제됩니다.<br>
+                    인가되지 않은 접근 시도 기록은 자동 리포트되어 차단 처분됩니다.
+                </p>
+                <button onclick="switchTab('intro')" style="margin-top: 30px; padding: 15px 30px; font-size: 1.1rem; background: var(--text-dark); color: #fff; border: none; cursor: pointer; border-radius: 4px;">메인 화면으로 돌아가기</button>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="gallery-modal" class="modal-overlay">
+        <div class="gallery-box">
+            <span class="close-btn" onclick="closeGallery()">&times;</span>
+            <h3 id="gallery-title">데이터베이스 열람</h3>
+            <div class="gallery-grid" id="gallery-grid"></div>
+        </div>
+    </div>
+
+    <div id="full-img-modal" class="full-img-overlay" onclick="closeFullImage()">
+        <img id="full-image" src="" alt="확대된 이미지">
+    </div>
+
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'ko', includedLanguages: 'ko,en,ja',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE, autoDisplay: false
+            }, 'google_translate_element');
+        }
+        function changeLanguage(lang) {
+            var selectField = document.querySelector(".goog-te-combo");
+            if (selectField) { selectField.value = lang; selectField.dispatchEvent(new Event('change')); }
+        }
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <script>
+        document.addEventListener('contextmenu', function(e) { e.preventDefault(); });
+        document.addEventListener('dragstart', function(e) { e.preventDefault(); });
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('.gnb button, .quick-item').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('sec-' + tabId).classList.add('active');
+            const gnbBtn = document.getElementById('btn-' + tabId);
+            if(gnbBtn) gnbBtn.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleVoc(rowId) {
+            const detailRow = document.getElementById(rowId);
+            if (detailRow.classList.contains('open')) {
+                detailRow.classList.remove('open');
+            } else {
+                document.querySelectorAll('.voc-detail').forEach(row => row.classList.remove('open'));
+                detailRow.classList.add('open');
+            }
+        }
+
+        function handleSupportClick() {
+            alert('현재 고객지원 담당자(캉)가 귀찮다며 전화를 받지 않습니다.\n[고객의 소리] 게시판으로 연결합니다.');
+            switchTab('voc');
+        }
+
+        function submitVoc() {
+            const titleInput = document.getElementById('voc-title');
+            const contentInput = document.getElementById('voc-content');
+            
+            if(!titleInput.value.trim() || !contentInput.value.trim()) {
+                alert("제목과 내용을 모두 입력해주세요.");
+                return;
+            }
+
+            const responses = [
+                { name: "제1팀 잭 부장", text: "아저씨가 지금 좀 바쁜데. 대충 렌더링 덮어씌워서 해결해줄 테니까 그냥 써라." },
+                { name: "제1팀 토 팀장", text: "해당 데이터는 곧 삭제될 예정입니다. 조용히 순응하십시오. 츄르 먹을 시간입니다." },
+                { name: "제1팀 패 과장", text: "아 어쩌라고!! 맘에 안 들면 알아서 고쳐 쓰든가! 오늘 밤 악몽이나 꿔라." },
+                { name: "제1팀 해 대리", text: "헉 ㅠㅠ 불편하셨구나!! 제가 이따가 윗분들한테 잘 말해볼게요!! 복숭아라도 드시면서 기다려주세용!!" },
+                { name: "제1팀 단 사원", text: "규정에 따라 처리하겠습니다. 마음이 많이 상하셨을 텐데, 괜찮으시다면 제가 만든 초코바라도 하나 드시겠습니까?" },
+                { name: "제1팀 캉 사원", text: "아 귀찮게 진짜... 그런 건 좀 알아서 해결하면 안 되나? 서류함에 던져둘 테니까 알아서 보류해." }
+            ];
+
+            const randomIndex = Math.floor(Math.random() * responses.length);
+            const randomChar = responses[randomIndex];
+            
+            const dateStr = new Date().toLocaleDateString('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/\./g, '').replace(/ /g, '.');
+            const uniqueId = 'voc_user_' + Date.now();
+
+            const tbody = document.getElementById('voc-tbody');
+            
+            const newRow = document.createElement('tr');
+            newRow.className = 'voc-row';
+            newRow.onclick = function() { toggleVoc(uniqueId); };
+            newRow.innerHTML = `
+                <td><span class="status-badge status-done">답변완료</span></td>
+                <td>일반 건의</td>
+                <td><strong>${titleInput.value.replace(/</g, "&lt;")}</strong></td>
+                <td>신규 화신</td>
+                <td>${dateStr}</td>
+            `;
+
+            const detailRow = document.createElement('tr');
+            detailRow.id = uniqueId;
+            detailRow.className = 'voc-detail';
+            detailRow.innerHTML = `
+                <td colspan="5">
+                    <div class="voc-content-box">
+                        <div class="voc-q">${contentInput.value.replace(/</g, "&lt;")}</div>
+                        <div class="voc-a">
+                            <strong>[담당자 답변 - ${randomChar.name}]</strong>
+                            ${randomChar.text}
+                        </div>
+                    </div>
+                </td>
+            `;
+
+            tbody.insertBefore(detailRow, tbody.firstChild);
+            tbody.insertBefore(newRow, detailRow);
+
+            titleInput.value = '';
+            contentInput.value = '';
+            alert("의견이 성공적으로 접수되었으며, 담당자 답변이 달렸습니다!");
+        }
+
+        // 코인 상점 로직
+        let currentRole = 'incarnation';
+        let balances = {
+            'incarnation': 5000,
+            'trainee': 7540
+        };
+
+        function setShopRole(role) {
+            if(role === 'npc') {
+                alert("[SYSTEM WARNING] 일반 NPC는 접속 권한이 없습니다.\n반드시 성좌와 계약하여 화신이 된 경우에만 상점 이용이 가능합니다.");
+                return;
+            }
+
+            currentRole = role;
+            document.querySelectorAll('.role-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('role-' + role).classList.add('active');
+            
+            updateBalanceUI();
+        }
+
+        function updateBalanceUI() {
+            const display = document.getElementById('balance-display');
+            if (currentRole === 'incarnation') {
+                display.innerHTML = `[화신 권한] 현재 보유 코인 : <span style="color:#ffeb3b;">${balances['incarnation'].toLocaleString()} C</span>`;
+            } else if (currentRole === 'trainee') {
+                display.innerHTML = `[수습성좌 권한] 남은 계약 기간 : <span style="color:#ffeb3b;">${balances['trainee'].toLocaleString()} 일</span>`;
+            } else if (currentRole === 'constellation') {
+                display.innerHTML = `[성좌 권한] 보유 재화 : <span style="color:#ffeb3b;">무한 (Infinite)</span>`;
+            }
+        }
+
+        function buyShopItem(itemName, price) {
+            if (currentRole === 'incarnation') {
+                if (balances['incarnation'] >= price) {
+                    balances['incarnation'] -= price;
+                    alert(`[결제가 완료되었습니다]\n\n아이템 [${itemName}]을(를) 구매했습니다.\n남은 코인: ${balances['incarnation'].toLocaleString()} C`);
+                    updateBalanceUI();
+                } else {
+                    alert(`[결제 실패] 코인이 부족합니다.\n(필요: ${price} C / 현재: ${balances['incarnation']} C)`);
+                }
+            } else if (currentRole === 'trainee') {
+                if (balances['trainee'] >= price) {
+                    balances['trainee'] -= price;
+                    alert(`[결제가 완료되었습니다]\n\n${itemName} 구매 대금으로 수명이 차감되었습니다.\n남은 계약 기간: ${balances['trainee'].toLocaleString()} 일`);
+                    updateBalanceUI();
+                } else {
+                    alert(`[결제 실패] 수명이 부족하여 소멸될 위험이 있습니다. 구매를 취소합니다.`);
+                }
+            } else if (currentRole === 'constellation') {
+                const nags = [
+                    "신(God): 야, 내가 테스트용으로 쓰라고 준 법인카드를 또 긁어?!",
+                    `신(God): 이봐... 방금 쓴 ${price.toLocaleString()}코인, 이번 달 월말 평가 성과에서 깔 거다.`,
+                    "신(God): 하... 넌 진짜 답이 없다. 잔소리하기도 입 아프다. 적당히 좀 사 제발.",
+                    "신(God): 너 그 아이템 또 샀냐? 내 잔소리가 아주 자장가로 들리지?"
+                ];
+                const nagging = nags[Math.floor(Math.random() * nags.length)];
+                alert(`[결제가 완료되었습니다 - 지불 수단: 신의 직통 잔소리]\n\n아이템 [${itemName}]을(를) 구매했습니다.\n\n🔔 새 메시지가 도착했습니다.\n${nagging}`);
+            }
+        }
+
+        // 갤러리 로직
+        function openGallery(charPrefix, charName) {
+            document.getElementById('gallery-title').innerText = `${charName} 데이터베이스 열람`;
+            const grid = document.getElementById('gallery-grid');
+            grid.innerHTML = '';
+            
+            const order = [7, 6, 1, 5, 9, 3, 4, 8, 2];
+            order.forEach(num => {
+                const src = `https://sys.ssina.uk/${charPrefix}${num}.png`;
+                const wrap = document.createElement('div');
+                wrap.className = 'gallery-img-wrap';
+                
+                const img = document.createElement('img');
+                img.src = src;
+                wrap.appendChild(img);
+                
+                if (num === 2) {
+                    const blurOverlay = document.createElement('div');
+                    blurOverlay.className = 'blurred-overlay';
+                    blurOverlay.innerText = 'NSFW (Click)';
+                    wrap.appendChild(blurOverlay);
+                    
+                    wrap.onclick = function() {
+                        if (!wrap.classList.contains('unblurred')) wrap.classList.add('unblurred');
+                        else openFullImage(src);
+                    };
+                } else {
+                    wrap.onclick = function() { openFullImage(src); };
+                }
+                
+                grid.appendChild(wrap);
+            });
+            document.getElementById('gallery-modal').classList.add('active');
+        }
+
+        function closeGallery() { document.getElementById('gallery-modal').classList.remove('active'); }
+        function openFullImage(src) { document.getElementById('full-image').src = src; document.getElementById('full-img-modal').classList.add('active'); }
+        function closeFullImage() { document.getElementById('full-img-modal').classList.remove('active'); document.getElementById('full-image').src = ''; }
+    </script>
+</body>
+</html>
